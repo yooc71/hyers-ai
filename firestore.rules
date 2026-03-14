@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /candidates/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /companies/{companyId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null
+        && resource.data.recruiterId == request.auth.uid;
+    }
+
+    match /jobs/{jobId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null
+        && resource.data.recruiterId == request.auth.uid;
+    }
+
+    match /swipes/{swipeId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.candidateId == request.auth.uid;
+    }
+
+    match /hrApprovals/{approvalId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+    }
+
+    // Matches created server-side only
+    match /matches/{matchId} {
+      allow read: if request.auth != null
+        && (resource.data.candidateId == request.auth.uid
+          || resource.data.recruiterId == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /challenges/{challengeId} {
+      allow read: if request.auth != null;
+      allow update: if request.auth != null
+        && resource.data.candidateId == request.auth.uid
+        && resource.data.status == "pending";
+      allow write: if false;
+    }
+
+    match /conversations/{convId} {
+      allow read: if request.auth != null
+        && (resource.data.candidateId == request.auth.uid
+          || resource.data.recruiterId == request.auth.uid);
+
+      match /messages/{msgId} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null
+          && request.resource.data.senderId == request.auth.uid;
+      }
+    }
+  }
+}
