@@ -10,6 +10,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // ── Hyers.ai Dark Design System ──────────────────────────
+        "hyers-bg":                   "#0e0e0e",
+        "hyers-surface":              "#0e0e0e",
+        "hyers-surface-low":          "#131313",
+        "hyers-surface-mid":          "#1a1a1a",
+        "hyers-surface-high":         "#20201f",
+        "hyers-surface-highest":      "#262626",
+        "hyers-surface-bright":       "#2c2c2c",
+        "hyers-primary":              "#b99fff",
+        "hyers-primary-container":    "#ad8eff",
+        "hyers-primary-dim":          "#844eff",
+        "hyers-secondary":            "#9c8fff",
+        "hyers-tertiary":             "#c7fff0",
+        "hyers-tertiary-container":   "#6bfde0",
+        "hyers-tertiary-dim":         "#4fe5ca",
+        "hyers-on-surface":           "#ffffff",
+        "hyers-on-surface-variant":   "#adaaaa",
+        "hyers-on-primary":           "#38008d",
+        "hyers-outline":              "#767575",
+        "hyers-outline-variant":      "#484847",
+        "hyers-error":                "#ff6e84",
+        "hyers-error-container":      "#a70138",
+        // ── shadcn/radix compat ──────────────────────────────────
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
@@ -44,14 +67,15 @@ const config: Config = {
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
       },
+      fontFamily: {
+        headline: ["Syne", "var(--font-display)", "sans-serif"],
+        body:     ["Manrope", "var(--font-body)", "sans-serif"],
+        display:  ["var(--font-display)"],
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
-      },
-      fontFamily: {
-        display: ["var(--font-display)"],
-        body: ["var(--font-body)"],
       },
       keyframes: {
         "accordion-down": {
@@ -63,29 +87,29 @@ const config: Config = {
           to: { height: "0" },
         },
         confetti: {
-          "0%": { transform: "translateY(0) rotate(0deg)", opacity: "1" },
+          "0%":   { transform: "translateY(0) rotate(0deg)", opacity: "1" },
           "100%": { transform: "translateY(100vh) rotate(720deg)", opacity: "0" },
         },
         "reel-flash": {
           "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.4" },
+          "50%":      { opacity: "0.4" },
         },
         shimmer: {
-          "0%": { backgroundPosition: "-200% 0" },
+          "0%":   { backgroundPosition: "-200% 0" },
           "100%": { backgroundPosition: "200% 0" },
         },
         float: {
           "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-10px)" },
+          "50%":      { transform: "translateY(-10px)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-        confetti: "confetti 3s ease-in-out forwards",
-        "reel-flash": "reel-flash 0.3s ease-in-out",
-        shimmer: "shimmer 2s linear infinite",
-        float: "float 3s ease-in-out infinite",
+        "accordion-up":   "accordion-up 0.2s ease-out",
+        confetti:         "confetti 3s ease-in-out forwards",
+        "reel-flash":     "reel-flash 0.3s ease-in-out",
+        shimmer:          "shimmer 2s linear infinite",
+        float:            "float 3s ease-in-out infinite",
       },
     },
   },

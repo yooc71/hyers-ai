@@ -1,0 +1,26 @@
+Jane Doe
+jane.doe@email.com | London, UK | github.com/janedoe
+
+SUMMARY
+Full-stack software engineer with 5 years of experience building scalable web applications.
+Strong communicator and team leader, experienced in agile environments.
+
+EXPERIENCE
+
+Senior Software Engineer — Acme Corp (2021–Present)
+- Led a team of 4 engineers to deliver a real-time analytics dashboard used by 50k users
+- Architected microservices migration reducing deployment time by 60%
+- Mentored junior engineers through code reviews and pair programming sessions
+
+Software Engineer — StartupXYZ (2019–2021)
+- Built React/TypeScript frontend for a B2B SaaS product (10k+ users)
+- Designed and implemented REST APIs with Node.js and PostgreSQL
+- Improved test coverage from 20% to 85% across the codebase
+
+SKILLS
+TypeScript, React, Node.js, Python, PostgreSQL, MongoDB, Docker, Kubernetes,
+AWS (EC2, S3, Lambda), GraphQL, REST APIs, Git, Agile/Scrum, Team Leadership,
+Communication, Problem Solving, Code Review, System Design
+
+EDUCATION
+BSc Computer Science — University of Manchester (2015–2019), First Class Honours

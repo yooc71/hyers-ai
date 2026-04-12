@@ -16,10 +16,19 @@ export interface Candidate {
   userId: string;
   cv_url?: string;
   skills: string[];
+  skill_scores?: Record<string, number>;  // per-skill score 0–100
+  validated_skills?: string[];            // skills with validation badge
   experience_summary: string;
   human_edge_score: number;        // 0–100
   automation_risk: "low" | "medium" | "high";
   profile_strength: number;        // 0–100 (computed)
+  // Profile identity fields
+  name?: string;
+  professional_title?: string;
+  location?: string;
+  linkedin?: string;
+  github?: string;
+  portfolio?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -75,13 +84,17 @@ export interface Job {
   title: string;
   seniority: "junior" | "mid" | "senior" | "lead";
   department?: string;
+  location?: string;
+  description?: string;
+  is_premium?: boolean;
   skills: string[];
   salary_min?: number;
   salary_max?: number;
   team_vibe?: string;
   scoreWeights: ScoreWeights;
   scorePreset: ScorePreset;
-  status: "active" | "paused";
+  status: "active" | "paused" | "draft";
+  applicantCount?: number;
   createdAt: string;
 }
 

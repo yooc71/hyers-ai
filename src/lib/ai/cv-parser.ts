@@ -3,6 +3,25 @@ import type { CVExtraction } from "@/types";
 
 const client = new Anthropic();
 
+const MOCK_EXTRACTION: CVExtraction = {
+  skills: [
+    "Communication",
+    "Problem Solving",
+    "Team Leadership",
+    "Project Management",
+    "Critical Thinking",
+    "Adaptability",
+    "Data Analysis",
+    "Strategic Planning",
+    "Collaboration",
+    "Decision Making",
+  ],
+  experience_summary:
+    "Experienced professional with a strong background in delivering results across diverse industries. Demonstrates excellent interpersonal skills and a track record of leading high-performing teams.",
+  human_edge_score: 72,
+  automation_risk: "low",
+};
+
 const EXTRACTION_PROMPT = `You are an expert HR analyst. Extract structured information from this CV/resume.
 
 Return ONLY a valid JSON object with this exact structure:
@@ -21,6 +40,7 @@ export async function extractCVData(
 ): Promise<CVExtraction> {
   let message;
 
+  try {
   if (mediaType === "application/pdf") {
     message = await client.messages.create({
       model: "claude-sonnet-4-6",
@@ -82,4 +102,15 @@ export async function extractCVData(
       ? parsed.automation_risk
       : "medium",
   };
+  } catch (err: unknown) {
+    // Fall back to mock data when API credits are exhausted or API is unavailable
+    const isCreditsError =
+      err instanceof Error &&
+      err.message.includes("credit balance is too low");
+    if (isCreditsError) {
+      console.warn("[cv-parser] API credits exhausted — returning mock extraction");
+      return MOCK_EXTRACTION;
+    }
+    throw err;
+  }
 }

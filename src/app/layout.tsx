@@ -4,13 +4,13 @@ import { AuthProvider } from "@/components/auth/AuthProvider";
 
 export const metadata: Metadata = {
   title: {
-    default: "Hyers.ai — AI-Powered Hiring Marketplace",
-    template: "%s | Hyers.ai",
+    default: "Hyerly.ai — AI-Powered Hiring Marketplace",
+    template: "%s | Hyerly.ai",
   },
   description:
     "Proof over CV. Get matched with top remote jobs through AI-validated skills and micro-challenges.",
   openGraph: {
-    title: "Hyers.ai — AI-Powered Hiring",
+    title: "Hyerly.ai — AI-Powered Hiring",
     description: "Skills over claims. Signal over noise.",
     type: "website",
   },
@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body>
         <AuthProvider>
           {children}

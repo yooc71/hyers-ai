@@ -2,6 +2,7 @@
 
 import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useAuth } from "@/hooks/useAuth";
@@ -57,13 +58,13 @@ function LoginContent() {
   };
 
   return (
-    <div className="min-h-screen bg-mesh flex items-center justify-center px-4 py-16">
+    <div className="min-h-screen flex items-center justify-center px-4 py-16" style={{ background: "#08080E" }}>
       {/* Ambient glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%)" }} />
+          style={{ background: "radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%)" }} />
         <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%)" }} />
+          style={{ background: "radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%)" }} />
       </div>
 
       <motion.div
@@ -74,27 +75,21 @@ function LoginContent() {
       >
         {/* Logo */}
         <div className="text-center mb-10">
-          <Link href="/" className="inline-flex flex-col items-center gap-1">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-1"
-              style={{ background: "linear-gradient(135deg, #6366F1, #8B5CF6)" }}>
-              <HyersIcon />
-            </div>
-            <span className="text-white font-bold text-xl tracking-tight" style={{ fontFamily: "Syne, sans-serif" }}>
-              hyers.ai
-            </span>
+          <Link href="/" className="inline-flex flex-col items-center">
+            <Image src="/logo.png" alt="hyerly.ai" width={120} height={120} priority className="mix-blend-screen" />
           </Link>
-          <p className="mt-3 text-sm" style={{ color: "var(--text-secondary)" }}>
+          <p className="mt-3 text-sm" style={{ color: "rgba(244,244,255,0.45)" }}>
             Welcome back
           </p>
         </div>
 
         {/* Card */}
-        <div className="glass-strong rounded-2xl p-8">
+        <div className="rounded-2xl p-8" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(20px)" }}>
           <button
             onClick={handleGoogle}
             disabled={isLoading}
             className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl transition-all mb-6 disabled:opacity-50 hover:bg-white/5 text-sm font-medium"
-            style={{ border: "1px solid rgba(255,255,255,0.1)", color: "var(--text-primary)" }}
+            style={{ border: "1px solid rgba(255,255,255,0.1)", color: "rgba(244,244,255,0.85)" }}
           >
             <GoogleIcon />
             Continue with Google
@@ -110,7 +105,8 @@ function LoginContent() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="you@company.com"
-                className="input-hyers w-full px-4 py-3 rounded-xl text-sm"
+                className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
+                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(244,244,255,0.9)" }}
               />
             </Field>
             <Field label="Password">
@@ -120,7 +116,8 @@ function LoginContent() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 placeholder="••••••••"
-                className="input-hyers w-full px-4 py-3 rounded-xl text-sm"
+                className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
+                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(244,244,255,0.9)" }}
               />
             </Field>
 
@@ -148,7 +145,7 @@ function LoginContent() {
             </button>
           </form>
 
-          <p className="text-center text-sm mt-6" style={{ color: "var(--text-muted)" }}>
+          <p className="text-center text-sm mt-6" style={{ color: "rgba(244,244,255,0.35)" }}>
             No account?{" "}
             <Link href="/signup" className="hover:opacity-80 transition-opacity font-medium" style={{ color: "#818CF8" }}>
               Create one free
@@ -163,7 +160,7 @@ function LoginContent() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="block text-sm mb-1.5 font-medium" style={{ color: "var(--text-secondary)" }}>
+      <label className="block text-sm mb-1.5 font-medium" style={{ color: "rgba(244,244,255,0.55)" }}>
         {label}
       </label>
       {children}
@@ -178,21 +175,12 @@ function Divider() {
         <div className="w-full" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }} />
       </div>
       <div className="relative flex justify-center">
-        <span className="px-3 text-xs" style={{ color: "var(--text-muted)" }}>or</span>
+        <span className="px-3 text-xs" style={{ color: "rgba(244,244,255,0.3)", background: "#08080E" }}>or</span>
       </div>
     </div>
   );
 }
 
-function HyersIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-      <path d="M10 2L13.5 8H6.5L10 2Z" fill="white" fillOpacity="0.9" />
-      <path d="M6 10L3 16H10L6 10Z" fill="white" fillOpacity="0.6" />
-      <path d="M14 10L17 16H10L14 10Z" fill="white" fillOpacity="0.8" />
-    </svg>
-  );
-}
 
 function GoogleIcon() {
   return (
